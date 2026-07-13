@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta name="theme-color" content="#07180f">
+
+    <title>Royal Blackjack</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="game">
+
+        <header id="topBar">
+
+            <div class="topInfoBlock">
+                <span class="topLabel">GUTHABEN</span>
+
+                <div class="moneyValue">
+                    <span id="balanceValue">1000</span>
+                    <span class="currency">€</span>
+                </div>
+            </div>
+
+            <div id="gameTitle">
+                <span class="titleSmall">ROYAL</span>
+                <span class="titleLarge">BLACKJACK</span>
+            </div>
+
+            <div class="topInfoBlock topInfoRight">
+                <span class="topLabel">EINSATZ</span>
+
+                <div class="moneyValue">
+                    <span id="betValue">0</span>
+                    <span class="currency">€</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section id="tableArea">
+
+            <div id="dealerArea" class="handArea">
+
+                <div class="handHeader">
+                    <span class="handName">DEALER</span>
+                    <span id="dealerScore" class="scoreBadge">0</span>
+                </div>
+
+                <div id="dealerCards" class="cardsRow"></div>
+
+            </div>
+
+            <div id="messageArea">
+                <div id="gameMessage">
+                    Wähle deinen Einsatz.
+                </div>
+            </div>
+
+            <div id="playerHands">
+
+                <div
+                    id="playerHandOne"
+                    class="handArea playerHand activeHand"
+                    data-hand-index="0"
+                >
+                    <div class="handHeader">
+                        <span class="handName">DEINE HAND</span>
+                        <span id="playerScoreOne" class="scoreBadge">0</span>
+                    </div>
+
+                    <div id="playerCardsOne" class="cardsRow"></div>
+                </div>
+
+                <div
+                    id="playerHandTwo"
+                    class="handArea playerHand hidden"
+                    data-hand-index="1"
+                >
+                    <div class="handHeader">
+                        <span class="handName">HAND 2</span>
+                        <span id="playerScoreTwo" class="scoreBadge">0</span>
+                    </div>
+
+                    <div id="playerCardsTwo" class="cardsRow"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="bettingArea">
+
+            <div id="chipRow">
+
+                <button
+                    class="chipButton chipWhite"
+                    data-chip-value="10"
+                    aria-label="10 Euro setzen"
+                >
+                    <span>10</span>
+                </button>
+
+                <button
+                    class="chipButton chipRed"
+                    data-chip-value="25"
+                    aria-label="25 Euro setzen"
+                >
+                    <span>25</span>
+                </button>
+
+                <button
+                    class="chipButton chipBlue"
+                    data-chip-value="50"
+                    aria-label="50 Euro setzen"
+                >
+                    <span>50</span>
+                </button>
+
+                <button
+                    class="chipButton chipBlack"
+                    data-chip-value="100"
+                    aria-label="100 Euro setzen"
+                >
+                    <span>100</span>
+                </button>
+
+                <button
+                    class="chipButton chipGold"
+                    data-chip-value="250"
+                    aria-label="250 Euro setzen"
+                >
+                    <span>250</span>
+                </button>
+
+            </div>
+
+            <div id="betControls">
+
+                <button id="clearBetButton" class="secondaryButton">
+                    EINSATZ LÖSCHEN
+                </button>
+
+                <button id="dealButton" class="primaryButton">
+                    DEAL
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="actionArea" class="hidden">
+
+            <button id="hitButton" class="actionButton">
+                KARTE
+            </button>
+
+            <button id="standButton" class="actionButton">
+                BLEIBEN
+            </button>
+
+            <button id="doubleButton" class="actionButton">
+                DOUBLE
+            </button>
+
+            <button id="splitButton" class="actionButton">
+                SPLIT
+            </button>
+
+        </section>
+
+        <section id="roundEndArea" class="hidden">
+
+            <button id="newRoundButton" class="primaryButton">
+                NEUE RUNDE
+            </button>
+
+        </section>
+
+    </main>
+
+    <div id="toast" class="hidden"></div>
+
+    <script src="cards.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+
+    <!-- Neue automatische Count-Erweiterung -->
+    <script src="count.js"></script>
+
+</body>
+</html>
+<script src="card-animation-fix.js"></script>
+<script src="round-reset-fix.js"></script>
